@@ -8,11 +8,7 @@ fn main() {
 (3) pc guess your num(binary search)"
     );
     print!(": ");
-    io::stdout().flush().unwrap();
-
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("type a number!");
-    let input = input.trim().parse::<i32>().expect("not a number!");
+    let input = user_input();
 
     match input {
         1 => {
@@ -35,11 +31,7 @@ fn main() {
 
 fn first_game() {
     print!("type a your number from 1 to 100: ");
-    io::stdout().flush().unwrap();
-
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("type a number!");
-    let user_num = input.trim().parse::<i32>().expect("not a number!");
+    let user_num = user_input();
 
     if user_num < 1 || user_num > 100 {
         println!("type a correct number!");
@@ -76,11 +68,7 @@ fn second_game() {
 
     loop {
         print!("type a your number: ");
-        io::stdout().flush().unwrap();
-
-        let mut input = String::new();
-        io::stdin().read_line(&mut input).expect("type a number!");
-        let user_num = input.trim().parse::<i32>().expect("not a number!");
+        let user_num = user_input();
 
         match pc_num.cmp(&user_num) {
             std::cmp::Ordering::Less => println!("pc number is smaller!"),
@@ -95,11 +83,7 @@ fn second_game() {
 
 fn third_game() {
     print!("type a your number from 1 to 100: ");
-    io::stdout().flush().unwrap();
-
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("type a number!");
-    let user_num = input.trim().parse::<i32>().expect("not a number!");
+    let user_num = user_input();
 
     if user_num < 1 || user_num > 100 {
         println!("type a correct number!");
@@ -129,4 +113,12 @@ fn third_game() {
             }
         }
     }
+}
+
+fn user_input() -> i32 {
+    io::stdout().flush().unwrap();
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).expect("type a number!");
+    let input = input.trim().parse::<i32>().expect("not a number!");
+    input
 }
